@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 child: Image.asset(
-                  'lib/images/loginlogo.png',
+                  'assets/images/loginlogo.png',
                   fit: BoxFit.contain,
                 ),
               ),

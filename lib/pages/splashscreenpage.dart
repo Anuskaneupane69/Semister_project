@@ -51,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
               // APP LOGO
 
               Image.asset(
-                'lib/images/Applogo.png',
+                'assets/images/Applogo.png',
                 height: 400,
                 width: 400,
                 fit: BoxFit.contain,
