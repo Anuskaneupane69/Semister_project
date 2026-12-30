@@ -20,160 +20,201 @@ class _SignupPageState extends State<SignupPage> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6),
+      backgroundColor: const Color(0xFFF9FAFB),
 
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
-            horizontal: 18,
-            vertical: 24,
+            horizontal: 22,
+            vertical: 40,
           ),
 
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(
-                maxWidth: 480,
+                maxWidth: 420,
               ),
 
-              child: Container(
-                padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
 
-                decoration: BoxDecoration(
-                  color: Colors.white,
+                  const SizedBox(height: 20),
 
-                  border: Border.all(
-                    color: const Color(0xFFD1D5DB),
-                    width: 2,
+                  // LOGO
+
+                  Center(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: "Saman",
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                              color: ink,
+                            ),
+                          ),
+                          TextSpan(
+                            text: "Hub",
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                              color: blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
 
-                  borderRadius: BorderRadius.circular(5),
-                ),
+                  const SizedBox(height: 40),
 
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
+                  // HEADING
 
-                  children: [
+                  const Text(
+                    "Create an account",
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: ink,
+                    ),
+                  ),
 
-                    // Heading
+                  const SizedBox(height: 8),
 
-                    const Text(
-                      "Create New Account",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: ink,
-                      ),
+                  const Text(
+                    "Enter your details to get started.",
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: muted,
+                    ),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  // SIGNUP CARD
+
+                  Container(
+                    padding: const EdgeInsets.all(22),
+
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.04),
+                          blurRadius: 15,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
 
-                    const SizedBox(height: 35),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
 
-                    // Divider
+                        // FULL NAME
 
-                    const Divider(
-                      height: 1,
-                      color: Color(0xFFE5E7EB),
+                        const CustomTextField(
+                          label: "Full Name",
+                          hint: "Enter your full name",
+                          icon: Icons.person_outline,
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        // EMAIL
+
+                        const CustomTextField(
+                          label: "Email Address",
+                          hint: "Enter your email",
+                          icon: Icons.mail_outline,
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        // PASSWORD
+
+                        const CustomTextField(
+                          label: "Password",
+                          hint: "Enter your password",
+                          icon: Icons.lock_outline,
+                          isPassword: true,
+                        ),
+
+                        const SizedBox(height: 30),
+
+                        // SIGNUP BUTTON
+
+                        SizedBox(
+                          height: 50,
+
+                          child: ElevatedButton(
+                            onPressed: () {},
+
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: blue,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+
+                            child: const Text(
+                              "Create Account",
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
 
-                    const SizedBox(height: 24),
+                  const SizedBox(height: 28),
 
-                    // Full Name
+                  // LOGIN NAVIGATION
 
-                    const CustomTextField(
-                      label: "Full Name",
-                      hint: "e.g. Aarav Shrestha",
-                      icon: Icons.person_outline,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
 
-                    const SizedBox(height: 18),
-
-                    // Email
-
-                    const CustomTextField(
-                      label: "Email Address",
-                      hint: "name@domain.com",
-                      icon: Icons.mail_outline,
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // Password
-
-                    const CustomTextField(
-                      label: "Password",
-                      hint: "Enter 8+ characters",
-                      icon: Icons.lock_outline,
-                      isPassword: true,
-                    ),
-
-                    const SizedBox(height: 26),
-
-                    // Signup Button
-
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 15,
-                      ),
-
-                      decoration: BoxDecoration(
-                        color: blue,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-
-                      alignment: Alignment.center,
-
-                      child: const Text(
-                        "Sign Up →",
+                      const Text(
+                        "Already have an account?",
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: muted,
                         ),
                       ),
-                    ),
 
-                    const SizedBox(height: 22),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LoginPage(),
+                            ),
+                          );
+                        },
 
-                    // Divider
-
-                    const Divider(
-                      height: 1,
-                      color: Color(0xFFE5E7EB),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    // Login Text
-
-                   Wrap(
-  alignment: WrapAlignment.center,
-  children: [
-    const Text(
-      "Already have an account?  ",
-      style: TextStyle(fontSize: 13, color: muted),
-    ),
-    GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const LoginPage()),
-        );
-      },
-      child: const Text(
-        "Log in here",
-        style: TextStyle(
-          fontSize: 13,
-          color: blue,
-          fontWeight: FontWeight.bold,
-          decoration: TextDecoration.underline,
-        ),
-      ),
-    ),
-  ],
-),
-
-                  ],
-                ),
+                        child: const Text(
+                          "Log in",
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: blue,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
