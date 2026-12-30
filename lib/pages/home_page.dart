@@ -6,6 +6,65 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    // Dummy Product Data
+    final List<Map<String, dynamic>> products = [
+      {
+        "name": "Canon Camera",
+        "price": 69,
+        "location": "Kathmandu",
+        "image": "assets/images/cannon.jpg",
+      },
+      {
+        "name": "Mountain Bike",
+        "price": 120,
+        "location": "Lalitpur",
+        "image": "assets/images/cycle.jpg",
+      },
+      {
+        "name": "BBQ Set",
+        "price": 45,
+        "location": "Bhaktapur",
+        "image": "assets/images/bbqset.jpg",
+      },
+      {
+        "name": "DSLR Camera",
+        "price": 150,
+        "location": "Patan",
+        "image": "assets/images/cannon.jpg",
+      },
+      {
+        "name": "Sports Bicycle",
+        "price": 90,
+        "location": "Thamel",
+        "image": "assets/images/cycle.jpg",
+      },
+      {
+        "name": "Grill Equipment",
+        "price": 60,
+        "location": "Baneshwor",
+        "image": "assets/images/bbqset.jpg",
+      },
+      {
+        "name": "Professional Camera",
+        "price": 200,
+        "location": "New Road",
+        "image": "assets/images/cannon.jpg",
+      },
+      {
+        "name": "Mountain Cycle",
+        "price": 110,
+        "location": "Kirtipur",
+        "image": "assets/images/cycle.jpg",
+      },
+      {
+        "name": "Outdoor BBQ Kit",
+        "price": 75,
+        "location": "Koteshwor",
+        "image": "assets/images/bbqset.jpg",
+      },
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text.rich(
@@ -32,86 +91,132 @@ class HomePage extends StatelessWidget {
         ),
       ),
 
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: 30, left: 20),
-            alignment: Alignment.centerLeft,
-            child: Text("Browse ",style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
 
-          Container(
-            margin: EdgeInsets.only(top: 10, left: 20, right: 20),
-            decoration: BoxDecoration(
-              // ignore: deprecated_member_use
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                  offset: Offset(0, 4),
+            // Browse Heading
+            Container(
+              margin: EdgeInsets.only(top: 30, left: 20),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Browse",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            child: TextField(
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-
-                contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 8,),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(5),
-                  borderSide: BorderSide.none,
-                )
               ),
             ),
-          ),
 
-           Container(
-            margin: EdgeInsets.only(top: 30, left: 20),
-            alignment: Alignment.centerLeft,
-            child: Text("Popular Items Near You",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)
-            ,),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-               child: Row(
-                children: [
-                  ProductcardWidget(name: "Cannon", price: 69, location: "location", image: "assets/images/cannon.jpg"),
-                  ProductcardWidget(name: "Cycle", price: 69, location: "location", image: "assets/images/cycle.jpg"),
-                  ProductcardWidget(name: "bbqset", price: 69, location: "location", image: "assets/images/bbqset.jpg"),
+            // Search Bar
+            Container(
+              margin: EdgeInsets.only(top: 10, left: 20, right: 20),
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                    offset: Offset(0, 4),
+                  ),
                 ],
-               ),
-             ),
-          )
-        ],
+              ),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: "Search for items...",
+                  prefixIcon: Icon(Icons.search),
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+
+            // Popular Items Heading
+            Container(
+              margin: EdgeInsets.only(top: 30, left: 20),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Popular Items Near You",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            // Product Cards
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: products.map((product) {
+                    return ProductcardWidget(
+                      name: product["name"],
+                      price: product["price"],
+                      location: product["location"],
+                      image: product["image"],
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+
+            // Recently Added Heading
+            Container(
+              margin: EdgeInsets.only(top: 10, left: 20),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Recently Added",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            // Recently Added Description
+            Container(
+              margin: EdgeInsets.only(top: 5, left: 20),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Check out the latest items available.",
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey,
+                ),
+              ),
+            ),
+
+            // Recently Added Products
+            Padding(
+              padding: EdgeInsets.all(20),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: products.reversed.map((product) {
+                    return ProductcardWidget(
+                      name: product["name"],
+                      price: product["price"],
+                      location: product["location"],
+                      image: product["image"],
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+
+          ],
+        ),
       ),
-
-      // body: Padding(
-      //   padding: const EdgeInsets.only(top: 35,left: 20),
-      //   child: Column(
-      //     children: [
-
-      //      SingleChildScrollView(
-      //       scrollDirection: Axis.horizontal,
-      //        child: Row(
-      //         children: [
-      //           ProductcardWidget(name: "Cannon", price: 69, location: "location", image: "assets/images/cannon.jpg"),
-      //           ProductcardWidget(name: "Cycle", price: 69, location: "location", image: "assets/images/cycle.jpg"),
-      //           ProductcardWidget(name: "bbqset", price: 69, location: "location", image: "assets/images/bbqset.jpg"),
-      //         ],
-      //        ),
-      //      )
-
-      //     ],
-      //   ),
-      // )
     );
   }
 }
