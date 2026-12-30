@@ -57,8 +57,12 @@ class HomePage extends StatelessWidget {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.white,
+
+                contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(5),
                   borderSide: BorderSide.none,
                 )
               ),
